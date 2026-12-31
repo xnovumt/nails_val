@@ -1,0 +1,26 @@
+# Secrets & environment
+.env
+.env.*
+*.key
+*.jks
+*.keystore
+
+# Flutter / Dart build artifacts
+val_studio/.dart_tool/
+val_studio/.packages
+val_studio/build/
+val_studio/.flutter-plugins
+val_studio/.flutter-plugins-dependencies
+val_studio/.metadata
+val_studio/android/.gradle/
+val_studio/android/local.properties
+val_studio/android/app/debug/
+val_studio/android/app/profile/
+val_studio/android/app/release/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
