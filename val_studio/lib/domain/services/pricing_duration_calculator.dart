@@ -1,3 +1,4 @@
+import '../../core/utils/cop_formatter.dart';
 import '../models/addon.dart';
 import '../models/nail_design.dart';
 
@@ -20,14 +21,14 @@ class QuoteBreakdown {
     return '${hours}h ${mins}min';
   }
 
-  String get formattedPrice => '\$${totalPriceUsd.toStringAsFixed(0)} USD';
-  String get formattedDeposit => '\$${depositUsd.toStringAsFixed(0)}';
+  String get formattedPrice => CopFormatter.format(totalPriceUsd, withCurrency: true);
+  String get formattedDeposit => CopFormatter.format(depositUsd);
 }
 
 class PricingDurationCalculator {
   static const int removalDurationMin = 20;
-  static const double removalPriceUsd = 10.0;
-  static const double minDepositUsd = 15.0;
+  static const double removalPriceUsd = 20000.0;
+  static const double minDepositUsd = 25000.0;
 
   static QuoteBreakdown calculate({
     required NailDesign design,
@@ -48,7 +49,8 @@ class PricingDurationCalculator {
       totalPrice += addon.extraPriceUsd;
     }
 
-    final rawDeposit = (totalPrice * 0.25).roundToDouble();
+    // 25% deposit rounded to nearest $5.000 COP, minimum $25.000 COP
+    final rawDeposit = ((totalPrice * 0.25) / 5000).round() * 5000.0;
     final deposit = rawDeposit < minDepositUsd ? minDepositUsd : rawDeposit;
 
     return QuoteBreakdown(

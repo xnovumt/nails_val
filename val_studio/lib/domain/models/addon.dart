@@ -15,8 +15,8 @@ extension NailLengthX on NailLength {
 
   double get extraPriceUsd => switch (this) {
         NailLength.s => 0,
-        NailLength.m => 5,
-        NailLength.l => 12,
+        NailLength.m => 15000,
+        NailLength.l => 30000,
       };
 }
 

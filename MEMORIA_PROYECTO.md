@@ -47,9 +47,11 @@
 - [x] **Tecnología elegida:** **Flutter** (Android + Web) + **Supabase (PostgreSQL)**.
 - [x] **Entorno completo instalado:** `Flutter 3.50.4 (stable)`, `Dart 3.14.4`, `Android SDK (platform-tools, android-35/36, build-tools, CMake)` y extensiones VS Code.
 - [x] **Implementación completa y verificada:** `flutter analyze` (0 issues), `flutter test` (4/4 pasando), `flutter build web --release` (`OK`) y `flutter build apk --debug` (`OK`).
-- [ ] **Pendiente opcional:** Ejecutar `supabase/schema.sql` en tu proyecto de Supabase y pasar `SUPABASE_URL` + `SUPABASE_ANON_KEY` para activar el modo nube, e integrar pasarela de pago real según el país.
+- [x] **Desplegado en producción (Vercel):** https://nailsval.vercel.app (repo `xnovumt/nails_val`, commit `462d904`, `READY`).
+- [ ] **Pendiente opcional:** Desactivar Vercel Authentication si se requiere acceso público sin login en `*.vercel.app`, y conectar credenciales de Supabase (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) en Vercel Environment Variables.
 
 ## 6. Historial de Decisiones
 - **2026-12-30:** Inicio del proyecto `nails_val`. Investigación de mercado completada y Top 3 estructurado con enfoque Mobile First.
 - **2026-12-30:** Usuario selecciona **Opción 1 (VAL STUDIO)** y define **Flutter** como framework principal.
 - **2026-12-30:** Instalación completa de Flutter SDK + Android SDK CLI y construcción integral de `val_studio` + `supabase/schema.sql`, verificado para Web y Android APK.
+- **2026-12-30:** Despliegue en producción en Vercel (`https://nailsval.vercel.app`) y migración de todo el tarifario a Pesos Colombianos (COP) basado en precios reales de mercado en Colombia.

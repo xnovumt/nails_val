@@ -28,9 +28,9 @@ class _CustomInspoScreenState extends State<CustomInspoScreen> {
 
   NailDesign get _virtualDesign {
     final (duration, price, label) = switch (_artLevel) {
-      1 => (70, 42.0, 'Nivel 1 · Sencillo'),
-      2 => (90, 56.0, 'Nivel 2 · Detallado'),
-      _ => (115, 72.0, 'Nivel 3 · Arte 3D / Editorial'),
+      1 => (70, 80000.0, 'Nivel 1 · Sencillo'),
+      2 => (90, 115000.0, 'Nivel 2 · Detallado'),
+      _ => (115, 155000.0, 'Nivel 3 · Arte 3D / Editorial'),
     };
     return NailDesign(
       id: 'custom-inspo',
@@ -120,9 +120,9 @@ class _CustomInspoScreenState extends State<CustomInspoScreen> {
             child: Column(
               children: [
                 for (final level in [
-                  (1, 'Nivel 1 · Minimalista / Francesa', '70 min · \$42 USD'),
-                  (2, 'Nivel 2 · Chrome / Aura / Detalles', '90 min · \$56 USD'),
-                  (3, 'Nivel 3 · Relieve 3D / Editorial', '115 min · \$72 USD'),
+                  (1, 'Nivel 1 · Minimalista / Francesa', '70 min · \$80.000 COP'),
+                  (2, 'Nivel 2 · Chrome / Aura / Detalles', '90 min · \$115.000 COP'),
+                  (3, 'Nivel 3 · Relieve 3D / Editorial', '115 min · \$155.000 COP'),
                 ])
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
@@ -173,7 +173,7 @@ class _CustomInspoScreenState extends State<CustomInspoScreen> {
                 Row(
                   children: [
                     const Expanded(
-                      child: Text('¿Traes retiro previo? (+20 min · +\$10)'),
+                      child: Text('¿Traes retiro previo? (+20 min · +\$20.000)'),
                     ),
                     Switch.adaptive(
                       value: _hasRemoval,

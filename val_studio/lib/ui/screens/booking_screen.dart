@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/cop_formatter.dart';
 import '../../domain/models/addon.dart';
 import '../../domain/models/appointment.dart';
 import '../../domain/models/technician.dart';
@@ -380,7 +381,7 @@ class BookingReceiptScreen extends StatelessWidget {
               Text('¡Cita reservada!', style: textTheme.headlineMedium),
               const SizedBox(height: 6),
               Text(
-                'Código ${appointment.bookingCode} · Seña \$${appointment.depositUsd.toStringAsFixed(0)} asegurada',
+                'Código ${appointment.bookingCode} · Seña ${CopFormatter.format(appointment.depositUsd, withCurrency: true)} asegurada',
                 style: textTheme.bodySmall,
               ),
               const SizedBox(height: 22),
@@ -401,7 +402,7 @@ class BookingReceiptScreen extends StatelessWidget {
                     _RowInfo('Duración exacta', '${appointment.totalDurationMin} min'),
                     _RowInfo(
                       'Total / Seña',
-                      '\$${appointment.totalPriceUsd.toStringAsFixed(0)} / \$${appointment.depositUsd.toStringAsFixed(0)} USD',
+                      '${CopFormatter.format(appointment.totalPriceUsd)} / ${CopFormatter.format(appointment.depositUsd, withCurrency: true)}',
                     ),
                   ],
                 ),

@@ -240,28 +240,28 @@ create policy "Admins manage designs"
   );
 
 -- ----------------------------------------------------------------------------
--- 9. DATOS INICIALES (SEED) — VAL STUDIO
+-- 9. DATOS INICIALES (SEED) — VAL STUDIO (Precios reales mercado Colombia COP)
 -- ----------------------------------------------------------------------------
 insert into public.designs (slug, title, subtitle, style_tag, technique, art_level, base_duration_min, base_price_usd, image_url, is_featured)
 values
-  ('glazed-pearl', 'Glazed Donut Pearl', 'Acabado perla translúcido efecto espejo suave sobre base lechosa.', 'Minimalista', 'Soft Gel', 2, 75, 43.00, 'assets/images/glazed_pearl.jpg', true),
-  ('micro-french-coquette', 'Micro French Coquette', 'Francesa ultrafina con detalle de micro-perla en dedo anular.', 'Coquette', 'Rubber Base', 1, 65, 38.00, 'assets/images/micro_french.jpg', false),
-  ('blush-aura-chrome', 'Blush Aura Chrome', 'Difuminado aura rosa empolvado sellado con polvo chrome espejo.', 'Chrome', 'Soft Gel', 2, 85, 52.00, 'assets/images/blush_aura.jpg', false),
-  ('sculpted-3d-gold', 'Sculpted 3D & Gold Leaf', 'Relieve cristalino 3D esculpido a mano con hoja de oro 24k.', '3D', 'Gel-X', 3, 105, 68.00, 'assets/images/sculpted_3d.jpg', false),
-  ('bridal-milk-bath', 'Bridal Milk Bath', 'Efecto baño de leche con flores secas encapsuladas para eventos.', 'Novia', 'Soft Gel', 2, 90, 56.00, 'assets/images/bridal_milk.jpg', false),
-  ('velvet-cat-eye', 'Velvet Cat-Eye Rose', 'Efecto magnético aterciopelado champagne rose con brillo 360°.', 'Cat-Eye', 'Rubber Base', 2, 75, 46.00, 'assets/images/velvet_cat_eye.jpg', false)
+  ('glazed-pearl', 'Glazed Donut Pearl', 'Acabado perla translúcido efecto espejo suave sobre base lechosa.', 'Minimalista', 'Soft Gel', 2, 75, 105000, 'assets/images/glazed_pearl.jpg', true),
+  ('micro-french-coquette', 'Micro French Coquette', 'Francesa ultrafina con detalle de micro-perla en dedo anular.', 'Coquette', 'Rubber Base', 1, 65, 75000, 'assets/images/micro_french.jpg', false),
+  ('blush-aura-chrome', 'Blush Aura Chrome', 'Difuminado aura rosa empolvado sellado con polvo chrome espejo.', 'Chrome', 'Soft Gel', 2, 85, 120000, 'assets/images/blush_aura.jpg', false),
+  ('sculpted-3d-gold', 'Sculpted 3D & Gold Leaf', 'Relieve cristalino 3D esculpido a mano con hoja de oro 24k.', '3D', 'Gel-X', 3, 105, 155000, 'assets/images/sculpted_3d.jpg', false),
+  ('bridal-milk-bath', 'Bridal Milk Bath', 'Efecto baño de leche con flores secas encapsuladas para eventos.', 'Novia', 'Soft Gel', 2, 90, 130000, 'assets/images/bridal_milk.jpg', false),
+  ('velvet-cat-eye', 'Velvet Cat-Eye Rose', 'Efecto magnético aterciopelado champagne rose con brillo 360°.', 'Cat-Eye', 'Rubber Base', 2, 75, 88000, 'assets/images/velvet_cat_eye.jpg', false)
 on conflict (slug) do nothing;
 
 insert into public.design_addons (code, label, category, extra_duration_min, extra_price_usd)
 values
-  ('length_s', 'Largo S', 'length', 0, 0.00),
-  ('length_m', 'Largo M', 'length', 10, 5.00),
-  ('length_l', 'Largo L', 'length', 25, 12.00),
-  ('removal', 'Retiro previo', 'prep', 20, 10.00),
-  ('chrome', 'Efecto Chrome', 'art', 15, 8.00),
-  ('accent_3d', 'Acento 3D', 'art', 20, 12.00),
-  ('encapsulated', 'Encapsulado', 'art', 15, 10.00),
-  ('cuticle_oil', 'Aceite de Cutícula (Llevar)', 'retail', 0, 14.00)
+  ('length_s', 'Largo S', 'length', 0, 0),
+  ('length_m', 'Largo M', 'length', 10, 15000),
+  ('length_l', 'Largo L', 'length', 25, 30000),
+  ('removal', 'Retiro previo', 'prep', 20, 20000),
+  ('chrome', 'Efecto Chrome', 'art', 15, 18000),
+  ('accent_3d', 'Acento 3D', 'art', 20, 25000),
+  ('encapsulated', 'Encapsulado', 'art', 15, 22000),
+  ('cuticle_oil', 'Aceite de Cutícula (Llevar)', 'retail', 0, 24000)
 on conflict (code) do nothing;
 
 insert into public.technicians (name, specialty, supported_styles, work_start_hour, work_end_hour, rating)

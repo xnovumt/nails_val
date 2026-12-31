@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/cop_formatter.dart';
 import '../../domain/models/appointment.dart';
 import '../../state/studio_controller.dart';
 
@@ -77,14 +78,14 @@ class AdminStudioScreen extends StatelessWidget {
               Expanded(
                 child: _KpiCard(
                   label: 'Señas cobradas',
-                  value: '\$${depositsTotal.toStringAsFixed(0)}',
+                  value: CopFormatter.format(depositsTotal),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: _KpiCard(
                   label: 'Proyectado',
-                  value: '\$${projectedTotal.toStringAsFixed(0)}',
+                  value: CopFormatter.format(projectedTotal),
                 ),
               ),
             ],
@@ -156,7 +157,7 @@ class AdminStudioScreen extends StatelessWidget {
 
   Future<void> _showAddDesignDialog(BuildContext context) async {
     final titleCtrl = TextEditingController();
-    final priceCtrl = TextEditingController(text: '48');
+    final priceCtrl = TextEditingController(text: '95000');
     final durationCtrl = TextEditingController(text: '80');
     var style = 'Minimalista';
 
@@ -175,7 +176,7 @@ class AdminStudioScreen extends StatelessWidget {
             TextField(
               controller: priceCtrl,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Precio base (USD)'),
+              decoration: const InputDecoration(labelText: 'Precio base (COP)'),
             ),
             const SizedBox(height: 8),
             TextField(
@@ -200,7 +201,7 @@ class AdminStudioScreen extends StatelessWidget {
                 technique: 'Soft Gel',
                 artLevel: 2,
                 baseDurationMin: int.tryParse(durationCtrl.text) ?? 80,
-                basePriceUsd: double.tryParse(priceCtrl.text) ?? 48,
+                basePriceUsd: double.tryParse(priceCtrl.text) ?? 95000,
               );
               if (ctx.mounted) Navigator.pop(ctx);
             },

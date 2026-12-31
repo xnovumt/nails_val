@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/cop_formatter.dart';
 import '../../domain/models/appointment.dart';
 import '../../state/studio_controller.dart';
 
@@ -93,7 +94,7 @@ class AppointmentsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'Código ${appt.bookingCode} · Largo ${appt.selectedLength} · ${appt.totalDurationMin} min · Total \$${appt.totalPriceUsd.toStringAsFixed(0)} (Seña \$${appt.depositUsd.toStringAsFixed(0)})',
+                        'Código ${appt.bookingCode} · Largo ${appt.selectedLength} · ${appt.totalDurationMin} min · Total ${CopFormatter.format(appt.totalPriceUsd)} (Seña ${CopFormatter.format(appt.depositUsd)} COP)',
                         style: textTheme.bodySmall,
                       ),
                       if (appt.blocksSchedule) ...[

@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/cop_formatter.dart';
 import '../../domain/models/addon.dart';
 import '../../domain/models/nail_design.dart';
 import '../../domain/services/pricing_duration_calculator.dart';
@@ -134,7 +135,7 @@ class DesignHeroConfigurator extends StatelessWidget {
                     ),
                   if (selectedLength.extraPriceUsd > 0)
                     Text(
-                      '+${selectedLength.extraDurationMin}m · +\$${selectedLength.extraPriceUsd.toStringAsFixed(0)}',
+                      '+${selectedLength.extraDurationMin}m · +${CopFormatter.format(selectedLength.extraPriceUsd)}',
                       style: textTheme.bodySmall,
                     ),
                 ],
@@ -154,7 +155,7 @@ class DesignHeroConfigurator extends StatelessWidget {
                           style: textTheme.titleMedium,
                         ),
                         Text(
-                          '+${PricingDurationCalculator.removalDurationMin} min · +\$${PricingDurationCalculator.removalPriceUsd.toStringAsFixed(0)}',
+                          '+${PricingDurationCalculator.removalDurationMin} min · +${CopFormatter.format(PricingDurationCalculator.removalPriceUsd)}',
                           style: textTheme.bodySmall,
                         ),
                       ],
@@ -185,7 +186,7 @@ class DesignHeroConfigurator extends StatelessWidget {
                       color: selected ? ValColors.espresso : ValColors.inkMuted,
                     ),
                     label: Text(
-                      '${addon.label} (+\$${addon.extraPriceUsd.toStringAsFixed(0)})',
+                      '${addon.label} (+${CopFormatter.format(addon.extraPriceUsd)})',
                     ),
                     onSelected: (_) => onToggleAddon(addon.code),
                   );

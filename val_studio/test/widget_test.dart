@@ -13,37 +13,38 @@ import 'package:val_studio/state/studio_controller.dart';
 
 void main() {
   group('PricingDurationCalculator', () {
-    test('calculates exact mockup values for Glazed Donut Pearl (M + Removal)',
+    test('calculates exact COP values for Glazed Donut Pearl (M + Removal)',
         () {
-      final design = StudioSeed.designs.first; // 75 min, $43
+      final design = StudioSeed.designs.first; // 75 min, $105.000 COP
       final quote = PricingDurationCalculator.calculate(
         design: design,
-        length: NailLength.m, // +10 min, +$5
-        hasRemoval: true, // +20 min, +$10
+        length: NailLength.m, // +10 min, +$15.000
+        hasRemoval: true, // +20 min, +$20.000
         selectedAddons: const [],
       );
 
       expect(quote.totalDurationMin, 105); // 1h 45min
       expect(quote.formattedDuration, '1h 45min');
-      expect(quote.totalPriceUsd, 58.0);
-      expect(quote.depositUsd, 15.0);
+      expect(quote.totalPriceUsd, 140000.0);
+      expect(quote.formattedPrice, '\$140.000 COP');
+      expect(quote.depositUsd, 35000.0);
     });
 
-    test('adds art and retail addons accurately', () {
+    test('adds art and retail addons accurately in COP', () {
       final design = StudioSeed.designs.first;
       final chrome = StudioSeed.addons.firstWhere((a) => a.code == 'chrome');
       final oil = StudioSeed.addons.firstWhere((a) => a.code == 'cuticle_oil');
 
       final quote = PricingDurationCalculator.calculate(
         design: design,
-        length: NailLength.l, // +25m, +$12
+        length: NailLength.l, // +25m, +$30.000
         hasRemoval: false,
-        selectedAddons: [chrome, oil], // +15m, +$22
+        selectedAddons: [chrome, oil], // +15m, +$42.000
       );
 
       expect(quote.totalDurationMin, 75 + 25 + 15);
-      expect(quote.totalPriceUsd, 43 + 12 + 8 + 14);
-      expect(quote.depositUsd, (77 * 0.25).roundToDouble());
+      expect(quote.totalPriceUsd, 105000 + 30000 + 18000 + 24000);
+      expect(quote.depositUsd, 45000.0);
     });
   });
 
@@ -109,7 +110,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('VAL STUDIO'), findsOneWidget);
-    expect(find.text('1h 45min · \$58 USD'), findsOneWidget);
+    expect(find.text('1h 45min · \$140.000 COP'), findsOneWidget);
     expect(find.byKey(const Key('book_hero_cta')), findsOneWidget);
 
     // Tap Length L -> should increase time & price live
@@ -117,6 +118,6 @@ void main() {
     await tester.tap(find.text('L').first);
     await tester.pumpAndSettle();
 
-    expect(find.text('2h · \$65 USD'), findsOneWidget);
+    expect(find.text('2h · \$155.000 COP'), findsOneWidget);
   });
 }

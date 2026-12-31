@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/cop_formatter.dart';
 import '../../domain/models/nail_design.dart';
 import '../../state/studio_controller.dart';
 import '../widgets/design_hero_configurator.dart';
@@ -351,7 +352,7 @@ class _LookbookCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Desde \$${design.basePriceUsd.toStringAsFixed(0)} USD',
+                    'Desde ${CopFormatter.format(design.basePriceUsd, withCurrency: true)}',
                     style: textTheme.titleMedium?.copyWith(
                       fontSize: 13,
                       color: ValColors.blushDeep,

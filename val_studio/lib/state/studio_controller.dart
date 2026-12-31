@@ -73,7 +73,7 @@ class StudioController extends ChangeNotifier {
                 technique: 'Soft Gel',
                 artLevel: 2,
                 baseDurationMin: 75,
-                basePriceUsd: 43,
+                basePriceUsd: 105000,
                 imageAsset: 'assets/images/glazed_pearl.jpg',
               ));
     return PricingDurationCalculator.calculate(
